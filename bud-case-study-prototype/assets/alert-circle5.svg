@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="4.29722" height="4.29722" viewBox="0 0 4.29722 4.29722" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Alert circle">
+<g clip-path="url(#clip0_0_110)">
+<rect width="4.29722" height="4.29722" rx="2.14861" fill="#F69C34"/>
+<path id="Icon" d="M2.14861 1.43241V2.14861M2.14861 2.86481H2.1504M3.93912 2.14861C3.93912 3.13748 3.13748 3.93912 2.14861 3.93912C1.15974 3.93912 0.358102 3.13748 0.358102 2.14861C0.358102 1.15974 1.15974 0.358102 2.14861 0.358102C3.13748 0.358102 3.93912 1.15974 3.93912 2.14861Z" stroke-width="0.312525" stroke-linecap="round" stroke-linejoin="round" stroke="#FEFADF"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_110">
+<rect width="4.29722" height="4.29722" rx="2.14861" fill="white"/>
+</clipPath>
+</defs>
+</svg>
