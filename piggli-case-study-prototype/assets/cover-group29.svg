@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30.36" height="30.36" viewBox="0 0 30.36 30.36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 29">
+<path id="Ellipse 58" d="M30.36 15.18C30.36 23.5637 23.5637 30.36 15.18 30.36C6.79632 30.36 0 23.5637 0 15.18C0 6.79632 6.79632 0 15.18 0C23.5637 0 30.36 6.79632 30.36 15.18ZM5.84619 15.18C5.84619 20.3349 10.0251 24.5138 15.18 24.5138C20.3349 24.5138 24.5138 20.3349 24.5138 15.18C24.5138 10.0251 20.3349 5.84619 15.18 5.84619C10.0251 5.84619 5.84619 10.0251 5.84619 15.18Z" fill="#6C235B"/>
+<path id="Ellipse 61" d="M15.18 30.36C11.6212 30.36 8.17548 29.1096 5.44487 26.8273C2.71425 24.545 0.872328 21.3758 0.240868 17.8735L5.9943 16.8361C6.38256 18.9897 7.51512 20.9383 9.19411 22.3416C10.8731 23.745 12.9918 24.5138 15.18 24.5138L15.18 30.36Z" fill="url(#paint0_linear_0_155)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_155" x1="15.18" y1="0" x2="15.18" y2="30.36" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F286AB"/>
+<stop offset="0.5" stop-color="#F9A2C5"/>
+<stop offset="1" stop-color="#FFBEDF"/>
+</linearGradient>
+</defs>
+</svg>
