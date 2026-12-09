@@ -3,205 +3,324 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio — Case Studies</title>
+<title>Christina Pavlik — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jockey+One&family=Kavoon&family=Lunasima:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Jockey+One&family=Kavoon&family=Lunasima:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --page: #faf8f4;
+    --paper: #ffffff;
     --ink: #2a2622;
     --muted: #7a726a;
     --line: #e7e2da;
+    --accent: #c9724a;
+    --ease: cubic-bezier(.2,.8,.2,1);
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--page);
-    color: var(--ink);
-    font-family: 'Inter', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--page); color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: none; }
-
   .wrap { width: min(1200px, 100% - 48px); margin: 0 auto; }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
 
-  /* ---------- Header ---------- */
-  header { padding: 72px 0 48px; }
-  .eyebrow {
-    font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--muted); margin: 0 0 16px;
+  /* ---------- Top nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250,248,244,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent; transition: border-color .3s;
   }
-  h1 {
-    font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.035em;
-    font-weight: 700; margin: 0; max-width: 14ch;
-  }
-  .intro { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 52ch; margin: 20px 0 0; }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+  .brand .dot { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--page); display: grid; place-items: center; font-family: 'Fraunces', serif; font-size: 15px; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a { font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 999px; transition: background .25s; }
+  .nav-links a:hover { background: #efe9df; }
+  .nav-links a.solid { background: var(--ink); color: var(--page); }
+  .nav-links a.solid:hover { background: #000; }
 
-  /* ---------- Cards ---------- */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-bottom: 96px; }
+  /* ---------- Hero ---------- */
+  .hero { padding: 88px 0 72px; position: relative; }
+  .hero .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 22px; }
+  .hero .eyebrow::before { content: ""; width: 28px; height: 1.5px; background: var(--accent); }
+  .hero h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: clamp(44px, 7vw, 96px); line-height: .98; letter-spacing: -0.035em; margin: 0; max-width: 13ch; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p { font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 50ch; margin: 28px 0 36px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-size: 15px; font-weight: 600; transition: transform .3s var(--ease), background .25s, box-shadow .3s; }
+  .btn.dark { background: var(--ink); color: var(--page); }
+  .btn.dark:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0,0,0,.4); }
+  .btn.ghost { border: 1.5px solid var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--page); }
+  .hero .swatches { position: absolute; right: 0; top: 96px; display: flex; gap: 10px; }
+  .hero .swatches span { width: 18px; height: 18px; border-radius: 50%; }
+
+  /* ---------- Section heads ---------- */
+  .section { padding: 40px 0 96px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; border-top: 1px solid var(--line); padding-top: 28px; }
+  .sec-head h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.03em; margin: 0; line-height: 1; }
+  .sec-head .count { font-size: 14px; color: var(--muted); }
+
+  /* ---------- Case study cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .card {
-    position: relative; display: flex; flex-direction: column;
-    border-radius: 28px; overflow: hidden; isolation: isolate;
-    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s cubic-bezier(.2,.8,.2,1);
+    position: relative; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; isolation: isolate;
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease);
     box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px -12px rgba(0,0,0,.12);
   }
-  .card:hover, .card:focus-visible {
-    transform: translateY(-6px);
-    box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 30px 60px -20px rgba(0,0,0,.25);
-  }
-  .card:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-
-  .stage { position: relative; height: 440px; overflow: hidden; }
-  .body { padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-  .meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  a.card:hover, a.card:focus-visible { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 30px 60px -20px rgba(0,0,0,.25); }
+  a.card:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .stage { position: relative; height: 360px; overflow: hidden; }
+  .body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
   .title { margin: 0; line-height: 1; }
-  .desc { margin: 0; font-size: 16px; line-height: 1.55; max-width: 44ch; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
-  .tags li { font-size: 12.5px; font-weight: 500; padding: 6px 12px; border-radius: 999px; }
-  .cta {
-    margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 10px;
-    font-size: 15px; font-weight: 600;
-  }
-  .cta .arrow {
-    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-    transition: transform .4s cubic-bezier(.2,.8,.2,1);
-  }
-  .card:hover .cta .arrow { transform: translateX(6px); }
+  .desc { margin: 0; font-size: 15.5px; line-height: 1.55; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 2px 0 0; padding: 0; list-style: none; }
+  .tags li { font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 999px; }
+  .cta { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+  .cta .arrow { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; transition: transform .4s var(--ease); }
+  a.card:hover .cta .arrow { transform: translateX(6px); }
 
-  /* ---------- Bud ---------- */
+  /* Bud */
   .bud { background: #fbfff2; color: #6a3e23; }
-  .bud .stage {
-    background:
-      radial-gradient(circle at 20% 15%, #f3ffe7 0, transparent 45%),
-      radial-gradient(circle at 85% 90%, #e2a75c33 0, transparent 50%),
-      #d8dec9;
-  }
-  .bud .stage::before { /* soft sun */
-    content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%;
-    background: #e2a75c; opacity: .35;
-    left: 50%; top: 50%; transform: translate(-50%, -40%);
-  }
-  .phone {
-    position: absolute; left: 50%; height: auto;
-    filter: drop-shadow(0 22px 30px rgba(43,28,18,.35));
-    transition: transform .6s cubic-bezier(.2,.8,.2,1);
-  }
-  .phone.side { width: 158px; top: 92px; z-index: 1; }
-  .phone.center { width: 188px; top: 44px; z-index: 2; transform: translateX(-50%); }
-  .phone.left  { transform: translateX(-138%) rotate(-6deg); }
-  .phone.right { transform: translateX(38%) rotate(6deg); }
-  .bud:hover .phone.center { transform: translateX(-50%) translateY(-10px); }
-  .bud:hover .phone.left  { transform: translateX(-146%) translateY(-4px) rotate(-9deg); }
-  .bud:hover .phone.right { transform: translateX(46%) translateY(-4px) rotate(9deg); }
+  .bud .stage { background: radial-gradient(circle at 20% 15%, #f3ffe7 0, transparent 45%), radial-gradient(circle at 85% 90%, #e2a75c33 0, transparent 50%), #d8dec9; }
+  .phone { position: absolute; left: 50%; height: auto; filter: drop-shadow(0 18px 24px rgba(43,28,18,.32)); transition: transform .6s var(--ease); }
+  .phone.side { width: 128px; top: 76px; z-index: 1; }
+  .phone.center { width: 152px; top: 36px; z-index: 2; transform: translateX(-50%); }
+  .phone.left  { transform: translateX(-136%) rotate(-6deg); }
+  .phone.right { transform: translateX(36%) rotate(6deg); }
+  .bud:hover .phone.center { transform: translateX(-50%) translateY(-8px); }
+  .bud:hover .phone.left  { transform: translateX(-144%) translateY(-3px) rotate(-9deg); }
+  .bud:hover .phone.right { transform: translateX(44%) translateY(-3px) rotate(9deg); }
   .bud .meta { color: #858a62; }
-  .bud .title { font-family: 'Kavoon', cursive; font-weight: 400; font-size: 52px; color: #6a3e23; }
-  .bud .desc { font-family: 'Jockey One', sans-serif; font-size: 18px; color: #858a62; }
+  .bud .title { font-family: 'Kavoon', cursive; font-weight: 400; font-size: 46px; color: #6a3e23; }
+  .bud .desc { font-family: 'Jockey One', sans-serif; font-size: 17px; color: #858a62; }
   .bud .tags li { background: #d8dec9; color: #5d6243; }
-  .bud .cta { color: #6a3e23; }
   .bud .cta .arrow { background: #858a62; color: #fbfff2; }
 
-  /* ---------- Piggli ---------- */
+  /* Piggli */
   .piggli { background: #fcf3f7; color: #6c235b; }
-  .piggli .stage {
-    background:
-      radial-gradient(circle at 80% 10%, #ffbedf 0, transparent 45%),
-      radial-gradient(circle at 10% 100%, #ef76ae 0, transparent 55%),
-      linear-gradient(140deg, #9c4889 0%, #6c235b 100%);
-  }
-  .piggli .logo {
-    position: absolute; left: 32px; top: 30px; width: 120px; opacity: .95;
-  }
-  .piggli .screen {
-    position: absolute; width: 470px; left: 50%; top: 92px;
-    transform: translateX(-46%);
-    filter: drop-shadow(0 30px 40px rgba(60,10,45,.45));
-    transition: transform .6s cubic-bezier(.2,.8,.2,1);
-  }
-  .piggli .mascot {
-    position: absolute; width: 150px; right: 18px; bottom: -14px;
-    filter: drop-shadow(0 14px 20px rgba(60,10,45,.35));
-    transition: transform .6s cubic-bezier(.2,.8,.2,1);
-  }
-  .piggli:hover .screen { transform: translateX(-46%) translateY(-10px) scale(1.02); }
-  .piggli:hover .mascot { transform: translateY(-14px) rotate(-6deg); }
+  .piggli .stage { background: radial-gradient(circle at 80% 10%, #ffbedf 0, transparent 45%), radial-gradient(circle at 10% 100%, #ef76ae 0, transparent 55%), linear-gradient(140deg, #9c4889 0%, #6c235b 100%); }
+  .piggli .logo { position: absolute; left: 26px; top: 24px; width: 96px; }
+  .piggli .screen { position: absolute; width: 112%; left: 50%; top: 96px; transform: translateX(-46%); filter: drop-shadow(0 26px 34px rgba(60,10,45,.45)); transition: transform .6s var(--ease); }
+  .piggli .mascot { position: absolute; width: 96px; right: 14px; top: 22px; filter: drop-shadow(0 12px 16px rgba(60,10,45,.35)); transition: transform .6s var(--ease); }
+  .piggli:hover .screen { transform: translateX(-46%) translateY(-8px) scale(1.02); }
+  .piggli:hover .mascot { transform: translateY(-6px) rotate(-8deg); }
   .piggli .meta { color: #9c4889; }
-  .piggli .title { font-family: 'Lunasima', sans-serif; font-weight: 700; font-size: 48px; letter-spacing: -0.02em; color: #6c235b; }
+  .piggli .title { font-family: 'Lunasima', sans-serif; font-weight: 700; font-size: 42px; letter-spacing: -0.02em; color: #6c235b; }
   .piggli .desc { font-family: 'Lunasima', sans-serif; color: #9c4889; }
   .piggli .tags li { background: #fdcce2; color: #6c235b; }
-  .piggli .cta { color: #6c235b; }
   .piggli .cta .arrow { background: #ef76ae; color: #fff; }
 
+  /* Coming soon */
+  .soon { background: var(--paper); color: var(--ink); border: 1.5px dashed #d9d1c4; box-shadow: none; }
+  .soon .stage { display: grid; place-items: center; background:
+      repeating-linear-gradient(135deg, transparent 0 14px, rgba(201,114,74,.06) 14px 15px), #f4efe7; }
+  .soon .num { font-family: 'Fraunces', serif; font-size: 150px; line-height: 1; font-weight: 500; color: transparent; -webkit-text-stroke: 1.5px #c9b9a4; letter-spacing: -0.05em; }
+  .soon .pill { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--page); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+  .soon .meta { color: var(--muted); }
+  .soon .title { font-family: 'Fraunces', serif; font-weight: 500; font-size: 40px; letter-spacing: -0.03em; }
+  .soon .desc { color: var(--muted); }
+  .soon .tags li { background: #f1ece4; color: var(--muted); }
+  .soon .cta { color: var(--muted); }
+  .soon .cta .arrow { border: 1.5px dashed #c9b9a4; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 380px 1fr; gap: 64px; align-items: center; }
+  .portrait { position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; background: linear-gradient(160deg, #e9dccb, #d8c3a8); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .initials { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Fraunces', serif; font-size: 120px; font-style: italic; color: rgba(255,255,255,.85); letter-spacing: -0.04em; }
+  .portrait-wrap { position: relative; }
+  .portrait-wrap .sticker { position: absolute; right: -18px; bottom: 28px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 999px; transform: rotate(-6deg); box-shadow: 0 10px 20px -8px rgba(0,0,0,.3); }
+  .about h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 22px; }
+  .about h3 em { color: var(--accent); }
+  .about p { font-size: 18px; line-height: 1.7; color: #4b453f; margin: 0 0 18px; max-width: 56ch; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); gap: 14px 40px; margin: 32px 0 0; padding: 26px 0 0; border-top: 1px solid var(--line); justify-content: start; }
+  .facts dt { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .facts dd { margin: 0; font-size: 16px; font-weight: 500; }
+  .contact { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .contact-label { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .email { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px 14px 14px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 16px; font-weight: 600; max-width: 100%; transition: transform .3s var(--ease), box-shadow .3s; }
+  .email span:nth-child(2) { overflow-wrap: anywhere; }
+  .email-icon { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 16px; }
+  .email-arrow { transition: transform .3s var(--ease); }
+  .email:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -12px rgba(0,0,0,.45); }
+  .email:hover .email-arrow { transform: translateX(4px); }
+
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; translate: 0 18px; transition: opacity .8s var(--ease), translate .8s var(--ease); }
+  .reveal.in { opacity: 1; translate: 0 0; }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 900px) {
-    header { padding: 48px 0 32px; }
-    .grid { grid-template-columns: 1fr; gap: 22px; padding-bottom: 64px; }
-    .stage { height: 400px; }
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .soon { grid-column: 1 / -1; flex-direction: row; }
+    .soon .stage { width: 40%; height: auto; min-height: 260px; }
+    .hero .swatches { display: none; }
+  }
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .portrait-wrap { max-width: 360px; }
+  }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .soon { flex-direction: column; }
+    .soon .stage { width: auto; min-height: 0; height: 220px; }
+    .soon .num { font-size: 110px; }
+    .hero { padding: 56px 0 48px; }
+    .nav-links a:not(.solid) { display: none; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .sec-head .count { display: none; }
   }
   @media (max-width: 480px) {
     .wrap { width: calc(100% - 32px); }
-    .stage { height: 340px; }
-    .phone.side { width: 118px; top: 82px; }
-    .phone.center { width: 146px; top: 40px; }
-    .piggli .screen { width: 380px; top: 96px; }
-    .piggli .mascot { width: 110px; }
-    .piggli .logo { width: 96px; left: 22px; top: 24px; }
+    .stage { height: 320px; }
+    .phone.side { width: 108px; top: 70px; }
+    .phone.center { width: 132px; top: 32px; }
     .body { padding: 22px 22px 26px; }
-    .bud .title { font-size: 42px; }
-    .piggli .title { font-size: 40px; }
+    .portrait-wrap .sticker { right: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
+    .reveal { opacity: 1; translate: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="wrap">
-  <p class="eyebrow">Selected Work</p>
-  <h1>Case studies in product design</h1>
-  <p class="intro">Two projects, from first sketches to finished prototypes: an app that teaches kids to garden and a website that makes budgeting fun.</p>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Christina Pavlik, home"><span class="dot">CP</span>Christina Pavlik</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a class="solid" href="#work">View case studies</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero" id="top">
+  <div class="swatches" aria-hidden="true">
+    <span style="background:#858a62"></span><span style="background:#e2a75c"></span><span style="background:#ef76ae"></span><span style="background:#6c235b"></span>
+  </div>
+  <p class="eyebrow">Graphic Designer · Portfolio</p>
+  <h1>Hi, I’m Christina.<br>I design with <em>curiosity.</em></h1>
+  <p>A graphic designer who loves anything creative, now exploring web design through these case studies.</p>
+  <div class="hero-ctas">
+    <a class="btn dark" href="#work">See my work <span aria-hidden="true">&darr;</span></a>
+    <a class="btn ghost" href="#about">About me</a>
+  </div>
 </header>
 
-<main class="wrap grid">
+<section class="wrap section" id="work">
+  <div class="sec-head reveal">
+    <h2>Case studies</h2>
+    <span class="count">03 projects</span>
+  </div>
 
-  <a class="card bud" href="/bud-case-study-prototype/" aria-label="Bud case study">
-    <div class="stage" aria-hidden="true">
-      <img class="phone side left" src="/bud-case-study-prototype/assets/final-screen-mint.png" alt="">
-      <img class="phone side right" src="/bud-case-study-prototype/assets/final-screen-lesson.png" alt="">
-      <img class="phone center" src="/bud-case-study-prototype/assets/final-screen-home.png" alt="">
+  <div class="grid">
+    <a class="card bud reveal" href="/bud-case-study-prototype/" aria-label="Bud case study">
+      <div class="stage" aria-hidden="true">
+        <img class="phone side left" src="/bud-case-study-prototype/assets/final-screen-mint.png" alt="">
+        <img class="phone side right" src="/bud-case-study-prototype/assets/final-screen-lesson.png" alt="">
+        <img class="phone center" src="/bud-case-study-prototype/assets/final-screen-home.png" alt="">
+      </div>
+      <div class="body">
+        <div class="meta"><span>Case Study 01</span><span>Mobile App</span></div>
+        <h3 class="title">Bud</h3>
+        <p class="desc">Revive gardening for the new generations. Lessons and tools that help kids grow real plants and learn a lifelong skill.</p>
+        <ul class="tags"><li>UX Research</li><li>App Design</li><li>Design System</li></ul>
+        <span class="cta" style="color:#6a3e23"><span class="arrow">&rarr;</span>View case study</span>
+      </div>
+    </a>
+
+    <a class="card piggli reveal" href="/piggli-case-study-prototype/" aria-label="Piggli case study">
+      <div class="stage" aria-hidden="true">
+        <img class="logo" src="/piggli-case-study-prototype/assets/ds-logo.png" alt="">
+        <img class="mascot" src="/piggli-case-study-prototype/assets/brand-mascot.png" alt="">
+        <img class="screen" src="/piggli-case-study-prototype/assets/final-dashboard-mockup.png" alt="">
+      </div>
+      <div class="body">
+        <div class="meta"><span>Case Study 02</span><span>Website</span></div>
+        <h3 class="title">Piggli</h3>
+        <p class="desc">Budgeting that’s fun and interactive. Monthly goals and progress checks for people working to rein in their spending.</p>
+        <ul class="tags"><li>UX Research</li><li>Web Design</li><li>Branding</li></ul>
+        <span class="cta" style="color:#6c235b"><span class="arrow">&rarr;</span>View case study</span>
+      </div>
+    </a>
+
+    <div class="card soon reveal" aria-label="Case study 03, coming soon">
+      <div class="stage" aria-hidden="true">
+        <span class="num">03</span>
+        <span class="pill">In progress</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span>Case Study 03</span><span>TBA</span></div>
+        <h3 class="title">Coming soon</h3>
+        <p class="desc">A new project is in the works. Check back soon to see what I’m exploring next.</p>
+        <ul class="tags"><li>Stay tuned</li></ul>
+        <span class="cta"><span class="arrow">&hellip;</span>Not yet available</span>
+      </div>
     </div>
-    <div class="body">
-      <div class="meta"><span>Case Study 01</span><span>Mobile App</span></div>
-      <h2 class="title">Bud</h2>
-      <p class="desc">Revive gardening for the new generations. Lessons and tools that help kids grow real plants and learn a lifelong skill.</p>
-      <ul class="tags"><li>UX Research</li><li>App Design</li><li>Design System</li></ul>
-      <span class="cta"><span class="arrow">&rarr;</span>View case study</span>
+  </div>
+</section>
+
+<section class="wrap section about" id="about">
+  <div class="sec-head reveal">
+    <h2>About me</h2>
+    <span class="count">The designer behind the work</span>
+  </div>
+
+  <div class="about-grid">
+    <div class="portrait-wrap reveal">
+      <div class="portrait">
+        <img src="/images/christina-pavlik.jpg" alt="Portrait of Christina Pavlik" loading="lazy">
+      </div>
+      <span class="sticker">Hello there!</span>
     </div>
-  </a>
 
-  <a class="card piggli" href="/piggli-case-study-prototype/" aria-label="Piggli case study">
-    <div class="stage" aria-hidden="true">
-      <img class="logo" src="/piggli-case-study-prototype/assets/ds-logo.png" alt="">
-      <img class="screen" src="/piggli-case-study-prototype/assets/version-04-plum.png" alt="">
-      <img class="mascot" src="/piggli-case-study-prototype/assets/brand-mascot.png" alt="">
+    <div class="reveal">
+      <h3>I’m a graphic designer who loves <em>everything creative.</em></h3>
+      <p>I am a graphic designer, and I love everything that involves creativity. I want to keep learning more about different art styles and techniques.</p>
+      <p>These case studies are my exploration of web design, taking ideas from first sketches all the way to interactive prototypes.</p>
+      <dl class="facts">
+        <div><dt>Focus</dt><dd>Graphic &amp; Web Design</dd></div>
+        <div><dt>Currently</dt><dd>Exploring UX</dd></div>
+        <div><dt>Always</dt><dd>Learning new styles</dd></div>
+      </dl>
+      <div class="contact">
+        <span class="contact-label">Let’s work together</span>
+        <a class="email" href="mailto:Pavlikchristinar@gmail.com">
+          <span class="email-icon" aria-hidden="true">&#9993;</span>
+          <span>Pavlikchristinar@gmail.com</span>
+          <span class="email-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
     </div>
-    <div class="body">
-      <div class="meta"><span>Case Study 02</span><span>Website</span></div>
-      <h2 class="title">Piggli</h2>
-      <p class="desc">Budgeting that’s fun and interactive. Monthly goals and progress checks for people working to rein in their spending.</p>
-      <ul class="tags"><li>UX Research</li><li>Web Design</li><li>Branding</li></ul>
-      <span class="cta"><span class="arrow">&rarr;</span>View case study</span>
-    </div>
-  </a>
+  </div>
+</section>
 
-</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Christina Pavlik · <a href="mailto:Pavlikchristinar@gmail.com" style="text-decoration:underline;text-underline-offset:3px">Pavlikchristinar@gmail.com</a></span>
+    <a href="#top">Back to top &uarr;</a>
+  </div>
+</footer>
 
-<footer class="wrap">© 2026 · Product design portfolio</footer>
-
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
