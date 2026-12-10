@@ -216,11 +216,40 @@
 
   /* ---------- One type system for the whole case study ----------
      Titles: Bagel Fat One. Subheadings: Helvetica bold caps, light tracking. Body: Lunasima. */
-  .eyebrow, .label, .tiny, .story-k, .step-k, .ch-k, .p-age, .p-block h3 {
+  .eyebrow, .label, .tiny, .story-k, .step-k, .ch-k, .p-age, .p-block h3, .chx-steps dt, .vis-tag {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important; font-weight: 700 !important;
     text-transform: uppercase; letter-spacing: .04em !important; line-height: 1.2; }
   .eyebrow { font-size: 5.8px; }
-  .label, .tiny, .story-k, .step-k, .ch-k, .p-age, .p-block h3 { font-size: 5.3px; }
+  .label, .tiny, .story-k, .step-k, .ch-k, .p-age, .p-block h3, .chx-steps dt, .vis-tag { font-size: 5.3px; }
+
+  /* ---------- Challenges: big, airy, one visual per challenge ---------- */
+  #challenges { padding-top: 56px; padding-bottom: 64px; }
+  .chx-list { display: flex; flex-direction: column; gap: 0; width: 459.5px; margin-top: 12px; }
+  .chx { display: grid; grid-template-columns: 178px 1fr; gap: 30px; align-items: center; padding: 34px 0; border-top: .8px solid rgba(108,35,91,.15); }
+  .chx:first-child { border-top: 0; padding-top: 14px; }
+  .chx.flip { grid-template-columns: 1fr 178px; }
+  .chx.flip .chx-text { order: 2; }
+  .chx-num { font-family: 'Bagel Fat One', 'Lunasima', sans-serif; font-size: 24px; line-height: 1; color: var(--pink); }
+  .chx-q { margin: 8px 0 16px; font-weight: 700; font-size: 13px; line-height: 1.22; color: var(--plum); }
+  .chx-steps { margin: 0; display: flex; flex-direction: column; gap: 0; }
+  .chx-steps div { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: baseline; padding: 8px 0; border-top: .6px solid rgba(108,35,91,.18); }
+  .chx-steps dt { color: var(--pink); }
+  .chx-steps dd { margin: 0; font-size: 8px; line-height: 1.4; color: var(--ink); }
+  .vis figure { margin: 0; display: flex; flex-direction: column; gap: 5px; }
+  .vis-tag { color: var(--plum); }
+  .vis-frame { display: block; width: 100%; padding: 0; border-radius: 7px; overflow: hidden; background: #fff; box-shadow: var(--card-shadow); cursor: zoom-in; transition: transform .25s, box-shadow .25s; }
+  .vis-frame:hover, .vis-frame:focus-visible { transform: translateY(-2px) rotate(-.4deg); box-shadow: 0 8px 18px rgba(107,36,92,.28); outline: none; }
+  .vis-frame img { width: 100%; height: auto; display: block; }
+  .vis-versions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 10px; }
+  .vis-versions .vis-frame, .vis-ba .shot .vis-frame { aspect-ratio: 432 / 296; }
+  .vis-versions .vis-frame img, .vis-ba .shot .vis-frame img { height: 100%; object-fit: cover; object-position: top; }
+  .vis-frame.flat { background: #fdd3e6; border-radius: 9px; box-shadow: 0 6px 16px -4px rgba(107,36,92,.28); }
+  .vis-frame.flat:hover, .vis-frame.flat:focus-visible { box-shadow: 0 10px 22px -4px rgba(107,36,92,.35); }
+  .vis-ba { display: grid; grid-template-columns: 1fr; gap: 6px; justify-items: stretch; }
+  .vis-ba .shot { width: 72%; }
+  .vis-arrow { font-weight: 700; font-size: 13px; line-height: 1; color: var(--pink); padding-left: 30%; }
+  .vis-stack { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .vis-stack figure + figure { width: 72%; }
   .p-block h3 { color: var(--plum); margin-bottom: 6px; }
 
   /* Shared bullet list */
@@ -450,37 +479,76 @@
   <div class="head">
     <p class="eyebrow">THE CHALLENGES</p>
     <h2 class="h2">What I struggled with most</h2>
-    <p class="lede">Each challenge is titled with the question it made me answer, followed by the decision I made and what changed in the design.</p>
+    <p class="lede">Four questions this project made me answer, and how each one changed the design.</p>
   </div>
-  <div class="ch-grid">
-    <div class="card ch">
-      <p class="num">01</p>
-      <p class="ch-q">How do I design in a tool I’m still learning?</p>
-      <p class="ch-k">THE STRUGGLE</p><p class="body5">One of the hardest parts of this project was understanding how to use Figma while designing in it at the same time.</p>
-      <p class="ch-k">MY DECISION</p><p class="body5">I worked in rounds, starting with grayscale wireframes and adding color and detail only once the structure worked.</p>
-      <p class="ch-k">WHAT CHANGED</p><p class="body5">Four versions of the dashboard, each one cleaner and more confident than the last.</p>
-    </div>
-    <div class="card ch">
-      <p class="num">02</p>
-      <p class="ch-q">What should she see first?</p>
-      <p class="ch-k">THE STRUGGLE</p><p class="body5">It was hard to show the right hierarchy, so the most important sections stood out for the user.</p>
-      <p class="ch-k">MY DECISION</p><p class="body5">Lead with the answers she needs most: how much she has left to spend, and how close she is to her month goal.</p>
-      <p class="ch-k">WHAT CHANGED</p><p class="body5">The big total balance from my first high fidelity version became “You currently have $143.06 left to spend,” with the month goal meter right beside it.</p>
-    </div>
-    <div class="card ch">
-      <p class="num">03</p>
-      <p class="ch-q">How much text is too much?</p>
-      <p class="ch-k">THE STRUGGLE</p><p class="body5">I found it challenging to balance adding too much text or not enough, which made it hard to build a simple design that was easy to understand.</p>
-      <p class="ch-k">MY DECISION</p><p class="body5">Let the numbers do the talking, and keep labels short.</p>
-      <p class="ch-k">WHAT CHANGED</p><p class="body5">Each goal shows only a percent, the days left, and saved vs. target, instead of paragraphs of explanation.</p>
-    </div>
-    <div class="card ch">
-      <p class="num">04</p>
-      <p class="ch-q">What do I build when the library runs out?</p>
-      <p class="ch-k">THE STRUGGLE</p><p class="body5">The starter library was good for buttons, icons, and pre-built cards, but it had nothing for progress trackers.</p>
-      <p class="ch-k">MY DECISION</p><p class="body5">I spent a lot of time building my own components so the design matched the fun, encouraging personality of Piggli.</p>
-      <p class="ch-k">WHAT CHANGED</p><p class="body5">A custom progress meter, goal rings, and a streak tracker, alongside the library’s icons and buttons.</p>
-    </div>
+  <div class="chx-list">
+
+    <article class="chx">
+      <div class="chx-text">
+        <p class="chx-num">01</p>
+        <h3 class="chx-q">How do I design in a tool I’m still learning?</h3>
+        <dl class="chx-steps">
+          <div><dt>Struggle</dt><dd>Learning Figma while designing in it</dd></div>
+          <div><dt>Decision</dt><dd>Work in rounds: grayscale first, color last</dd></div>
+          <div><dt>Result</dt><dd>Four versions, each more confident</dd></div>
+        </dl>
+      </div>
+      <div class="vis vis-versions">
+        <figure><button class="vis-frame zoomable" type="button" data-cap="01 Grayscale wireframe" aria-label="Enlarge version 1"><img src="assets/version-01-grayscale.png" alt="Version 1: grayscale wireframe"></button><figcaption class="vis-tag">01 Grayscale</figcaption></figure>
+        <figure><button class="vis-frame zoomable" type="button" data-cap="02 First high fidelity" aria-label="Enlarge version 2"><img src="assets/version-02-first-hifi.png" alt="Version 2: first high fidelity"></button><figcaption class="vis-tag">02 First hi-fi</figcaption></figure>
+        <figure><button class="vis-frame zoomable" type="button" data-cap="03 Round two" aria-label="Enlarge version 3"><img src="assets/version-03-round-two.png" alt="Version 3: round two"></button><figcaption class="vis-tag">03 Round two</figcaption></figure>
+        <figure><button class="vis-frame zoomable" type="button" data-cap="04 Plum redesign" aria-label="Enlarge version 4"><img src="assets/version-04-plum.png" alt="Version 4: plum redesign"></button><figcaption class="vis-tag">04 Plum redesign</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="chx flip">
+      <div class="chx-text">
+        <p class="chx-num">02</p>
+        <h3 class="chx-q">What should she see first?</h3>
+        <dl class="chx-steps">
+          <div><dt>Struggle</dt><dd>Making the most important things stand out</dd></div>
+          <div><dt>Decision</dt><dd>Lead with what she has left to spend</dd></div>
+          <div><dt>Result</dt><dd>“$143.06 left to spend” up top, her month goal beside it</dd></div>
+        </dl>
+      </div>
+      <div class="vis vis-ba">
+        <figure class="shot"><figcaption class="vis-tag">Before</figcaption><button class="vis-frame zoomable" type="button" data-cap="Before: a big total balance" aria-label="Enlarge before"><img src="assets/version-02-first-hifi.png" alt="Before: first high fidelity version led with a big total balance"></button></figure>
+        <span class="vis-arrow" aria-hidden="true">↓</span>
+        <figure><figcaption class="vis-tag">After</figcaption><button class="vis-frame flat zoomable" type="button" data-cap="After: money left to spend, with the month goal beside it" aria-label="Enlarge after"><img src="assets/ch-after-greeting.png" alt="After: Hello Tina, you currently have $143.06 left to spend, beside the month goal progress"></button></figure>
+      </div>
+    </article>
+
+    <article class="chx">
+      <div class="chx-text">
+        <p class="chx-num">03</p>
+        <h3 class="chx-q">How much text is too much?</h3>
+        <dl class="chx-steps">
+          <div><dt>Struggle</dt><dd>Too much text, or not enough</dd></div>
+          <div><dt>Decision</dt><dd>Let the numbers do the talking</dd></div>
+          <div><dt>Result</dt><dd>Each goal is just a percent, days left and amount saved</dd></div>
+        </dl>
+      </div>
+      <div class="vis">
+        <figure><figcaption class="vis-tag">In the final design</figcaption><button class="vis-frame flat zoomable" type="button" data-cap="Your Goals Preview: numbers, not paragraphs" aria-label="Enlarge goals preview"><img src="assets/ch-goals.png" alt="Your Goals Preview card with three goal rings showing 43%, 15% and 22%"></button></figure>
+      </div>
+    </article>
+
+    <article class="chx flip">
+      <div class="chx-text">
+        <p class="chx-num">04</p>
+        <h3 class="chx-q">What do I build when the library runs out?</h3>
+        <dl class="chx-steps">
+          <div><dt>Struggle</dt><dd>The starter library had no progress trackers</dd></div>
+          <div><dt>Decision</dt><dd>Build my own components</dd></div>
+          <div><dt>Result</dt><dd>A custom meter, goal rings and streak tracker</dd></div>
+        </dl>
+      </div>
+      <div class="vis vis-stack">
+        <figure><figcaption class="vis-tag">Custom progress meter</figcaption><button class="vis-frame flat zoomable" type="button" data-cap="Custom month goal progress meter" aria-label="Enlarge progress meter"><img src="assets/ch-meter.png" alt="Month Goal Progress meter at 85% complete"></button></figure>
+        <figure><figcaption class="vis-tag">Streak tracker</figcaption><button class="vis-frame flat zoomable" type="button" data-cap="Custom streak tracker" aria-label="Enlarge streak tracker"><img src="assets/ch-streak.png" alt="Streak tracker with five checked months"></button></figure>
+      </div>
+    </article>
+
   </div>
 </section>
 
@@ -735,7 +803,7 @@
   document.querySelectorAll('.zoomable').forEach(z => z.addEventListener('click', () => {
     const img = z.querySelector('img');
     lastFocus = z; lbImg.src = img.src; lbImg.alt = img.alt;
-    lbCap.textContent = z.closest('.version')?.querySelector('.version-title')?.textContent.replace(/\s+/g, ' ') || '';
+    lbCap.textContent = z.closest('.version')?.querySelector('.version-title')?.textContent.replace(/\s+/g, ' ') || z.dataset.cap || '';
     lb.classList.add('open'); lb.querySelector('.close').focus();
   }));
   const closeLb = () => { lb.classList.remove('open'); lastFocus && lastFocus.focus(); };
