@@ -213,6 +213,36 @@
   .learned { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6.892px; }
   .learned li { display: flex; gap: 8.041px; align-items: baseline; }
   .learned .body7 { width: auto; font-size: 7.467px; }
+
+  /* ---------- One type system for the whole case study ----------
+     Titles: Bagel Fat One. Subheadings: Helvetica bold caps, light tracking. Body: Lunasima. */
+  .eyebrow, .label, .tiny, .story-k, .step-k, .ch-k, .p-age, .p-block h3 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important; font-weight: 700 !important;
+    text-transform: uppercase; letter-spacing: .04em !important; line-height: 1.2; }
+  .eyebrow { font-size: 5.8px; }
+  .label, .tiny, .story-k, .step-k, .ch-k, .p-age, .p-block h3 { font-size: 5.3px; }
+  .p-block h3 { color: var(--plum); margin-bottom: 6px; }
+
+  /* Shared bullet list */
+  .bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .bullets li { position: relative; padding-left: 8px; font-size: 6.6px; line-height: 1.45; color: #8a3b78; }
+  .bullets li::before { content: ""; position: absolute; left: 0; top: .62em; width: 3px; height: 3px; border-radius: 50%; background: var(--pink); }
+
+  /* ---------- User story: one grid, everything aligned ---------- */
+  .story { display: grid !important; grid-template-columns: 78px 1fr; align-items: center; padding: 4px 18px !important; gap: 0 !important; }
+  .story-k, .story-v { padding: 10px 0; border-top: .6px solid var(--light); width: auto !important; }
+  .story-k:nth-child(1), .story-v:nth-child(2) { border-top: 0; }
+  .story-k { color: var(--pink); align-self: stretch; display: flex; align-items: center; }
+  .story-v { font-size: 10.5px; line-height: 1.3; padding-left: 0; }
+  .us-grid { display: grid; width: 459.5px; gap: 14px; }
+  .us-3 { grid-template-columns: repeat(3, 1fr); }
+  .us-4 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .us-col { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1.2px solid var(--pink); }
+  .us-col .label { color: var(--plum); }
+  .us-wide { width: 459.5px; gap: 8px; margin-top: 4px; }
+  .journey .step { position: relative; width: auto; height: 100%; justify-content: flex-start; gap: 3px; padding: 8px 9px; }
+  .journey .step-v { width: auto; }
+  .journey .step:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-family: 'Lunasima', sans-serif; font-weight: 700; font-size: 8px; color: var(--pink); }
 </style>
 </head>
 <body>
@@ -319,27 +349,35 @@
     <div class="p-grid">
       <div class="p-block">
         <h3>About</h3>
-        <p>Just graduated from college with a graphic design degree.</p>
-        <p>Works full time at Taco Bell while she looks for a stable graphic design job.</p>
-        <p>Still lives in her parents’ house.</p>
+        <ul class="bullets">
+          <li>Just graduated from college with a graphic design degree</li>
+          <li>Works full time at Taco Bell while she looks for a stable graphic design job</li>
+          <li>Still lives in her parents’ house</li>
+        </ul>
       </div>
       <div class="p-block">
         <h3>Frustrations</h3>
-        <p>Has never tracked her money or budgeted before.</p>
-        <p>Gets tempted to spend whenever she sees new clothes.</p>
-        <p>If she misses her date, her realtor has to find a new house, and she needs a whole new goal.</p>
+        <ul class="bullets">
+          <li>Has never tracked her money or budgeted before</li>
+          <li>Gets tempted to spend whenever she sees new clothes</li>
+          <li>If she misses her date, her realtor has to find a new house, and she needs a whole new goal</li>
+        </ul>
       </div>
       <div class="p-block">
         <h3>Goals</h3>
         <p class="p-big">$10,000 by next October</p>
-        <p>Save for a housing deposit on her first home.</p>
-        <p>Move out of her parents’ house.</p>
+        <ul class="bullets">
+          <li>Save for a housing deposit on her first home</li>
+          <li>Move out of her parents’ house</li>
+        </ul>
       </div>
       <div class="p-block">
         <h3>How Piggli helps</h3>
-        <p>Monthly goals with a progress meter, so she always knows how close she is.</p>
-        <p>Goal money is kept safe until the date or goal is reached.</p>
-        <p>A streak tracker and a cheerful pig make saving feel fun.</p>
+        <ul class="bullets">
+          <li>Monthly goals with a progress meter, so she always knows how close she is</li>
+          <li>Goal money is kept safe until the date or goal is reached</li>
+          <li>A streak tracker and a cheerful pig make saving feel fun</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -352,24 +390,43 @@
     <h2 class="h2">Her story, in one line</h2>
   </div>
   <div class="card story">
-    <div class="story-row"><p class="story-k">AS A</p><p class="story-v">Recent graphic design graduate working full time at Taco Bell</p></div>
-    <div class="story-row"><p class="story-k">I WANT TO</p><p class="story-v">Set monthly goals and check my progress without being tempted to spend</p></div>
-    <div class="story-row"><p class="story-k">SO THAT</p><p class="story-v">I can save enough for a down payment on a house in the next year</p></div>
+    <p class="story-k">AS A</p><p class="story-v">Recent graphic design graduate working full time at Taco Bell</p>
+    <p class="story-k">I WANT TO</p><p class="story-v">Set monthly goals and check my progress without being tempted to spend</p>
+    <p class="story-k">SO THAT</p><p class="story-v">I can save enough for a down payment on a house in the next year</p>
   </div>
-  <div class="row" style="gap:6.892px">
-    <div class="ctx"><p class="label" style="color:#6c235b">HER SITUATION</p><p class="body5" style="width:127.798px">“My user is a recent graphic design graduate who works full time at Taco Bell while she looks for a stable graphic design job.”</p></div>
-    <div class="ctx"><p class="label" style="color:#6c235b">WHY SAVING IS HARD</p><p class="body5" style="width:127.798px">“Saving money is hard for her because she loves style and can’t help herself when she sees a new piece of clothing.”</p></div>
-    <div class="ctx"><p class="label" style="color:#6c235b">THE GOAL</p><p class="body5" style="width:127.798px">“The goal consists of saving enough money for a down payment for a house in the next year.”</p></div>
+  <div class="us-grid us-3">
+    <div class="us-col">
+      <p class="label">HER SITUATION</p>
+      <ul class="bullets">
+        <li>Recent graphic design graduate</li>
+        <li>Works full time at Taco Bell</li>
+        <li>Looking for a stable graphic design job</li>
+      </ul>
+    </div>
+    <div class="us-col">
+      <p class="label">WHY SAVING IS HARD</p>
+      <ul class="bullets">
+        <li>She loves style</li>
+        <li>Can’t help herself when she sees a new piece of clothing</li>
+        <li>Has never tracked her money or budgeted</li>
+      </ul>
+    </div>
+    <div class="us-col">
+      <p class="label">THE GOAL</p>
+      <ul class="bullets">
+        <li>Save enough for a down payment on a house</li>
+        <li>Reach it within the next year</li>
+      </ul>
+    </div>
   </div>
-  <p class="label" style="color:#ef76ae">HOW IT PLAYS OUT ON THE DASHBOARD</p>
-  <div class="row journey" style="justify-content:space-between;align-items:center">
-    <button class="step" type="button" data-step="0"><span class="step-k">STEP 1</span><span class="step-v">Logs in and sees $143.06 left to spend</span></button>
-    <span class="arrow">→</span>
-    <button class="step" type="button" data-step="1"><span class="step-k">STEP 2</span><span class="step-v">Checks August: $250 more to hit her month goal</span></button>
-    <span class="arrow">→</span>
-    <button class="step" type="button" data-step="2"><span class="step-k">STEP 3</span><span class="step-v">Sees her Housing Deposit at 43%</span></button>
-    <span class="arrow">→</span>
-    <button class="step step-last" type="button" data-step="3"><span class="step-k">STEP 4</span><span class="step-v">Makes a deposit and keeps her streak</span></button>
+  <div class="us-col us-wide">
+    <p class="label">HOW IT PLAYS OUT ON THE DASHBOARD</p>
+    <div class="us-grid us-4 journey">
+      <button class="step" type="button" data-step="0"><span class="step-k">STEP 1</span><span class="step-v">Logs in and sees $143.06 left to spend</span></button>
+      <button class="step" type="button" data-step="1"><span class="step-k">STEP 2</span><span class="step-v">Checks August: $250 more to hit her month goal</span></button>
+      <button class="step" type="button" data-step="2"><span class="step-k">STEP 3</span><span class="step-v">Sees her Housing Deposit at 43%</span></button>
+      <button class="step step-last" type="button" data-step="3"><span class="step-k">STEP 4</span><span class="step-v">Makes a deposit and keeps her streak</span></button>
+    </div>
   </div>
 </section>
 
