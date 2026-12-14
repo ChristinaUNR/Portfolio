@@ -1,0 +1,25 @@
+<svg width="346" height="525" viewBox="0 0 346 525" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Presentation">
+<g id="Row">
+<g id="42">
+<path id="7" d="M336.75 -3.05176e-05C342 -3.05176e-05 345.75 4.49995 345.75 8.99998L344.25 62.25C344.25 66.75 342 74.25 339.75 79.5L220.5 318.75L160.5 445.5C157.5 450.75 162 457.5 168 457.5H189.75C195.75 457.5 201 462 201 467.25L199.5 516.75C199.5 521.25 195.75 525 191.25 525H75.75H24.75C19.5 525 15 521.25 15 517.5L16.5 465C16.5 460.5 20.25 457.5 25.5 457.5H51C57 457.5 62.25 453.75 66 448.5C78 428.25 114.75 342.75 128.25 301.5C132 294 118.5 284.25 109.5 284.25H84C78 284.25 68.25 283.5 68.25 283.5C62.25 283.5 57.75 279 57.75 273L57 231.75C57 225.75 61.5 221.25 66.75 221.25H159.75C165 221.25 176.25 219 179.25 214.5C210 161.25 234 107.25 242.25 90.75C251.25 75.75 245.25 65.25 234.75 65.25H92.25C90 65.25 93 65.25 85.5 65.25C84.75 65.25 71.25 65.25 57 65.25C51.75 66 46.5 71.25 46.5 77.25C45.75 88.5 44.25 99.75 52.5 105C56.25 107.25 64.5 103.5 70.5 102C90.75 96.75 105.75 104.25 115.5 118.5C126 135.75 125.25 158.25 111 171C99.75 181.5 67.5 185.25 52.5 180.75C23.25 171 1.5 153 1.5 108.75C0.75 62.25 1.90735e-06 33.75 0.75 12.75C0.75 12 0.75 11.25 0.75 11.25V10.5C1.5 5.24999 5.25 -3.05176e-05 15 -3.05176e-05L206.25 0.749962L331.5 -3.05176e-05H336.75Z" fill="black"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_0_1" x="-1294.54" y="-293.25" width="1960" height="1120" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="10"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_1" result="effect2_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_1" result="shape"/>
+</filter>
+</defs>
+</svg>

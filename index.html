@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2f3b6b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=Jockey+One&family=Kavoon&family=Lunasima:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Sans:wght@500&family=Instrument+Serif:ital@0;1&family=Jockey+One&family=Kavoon&family=Lunasima:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Sunset palette */
@@ -212,6 +212,23 @@
   .piggli .cta .arrow { background: #ef76ae; color: #fff; }
   .piggli .num { color: #ef76ae; }
 
+  /* Ardiak */
+  .ardiak { background: #f3efe7; color: #16151b; }
+  .ardiak .stage { display: grid; place-items: center; background-color: #123a4a;
+    background: radial-gradient(ellipse 42% 52% at 98% 0%,rgba(255,200,30,.95),rgba(255,184,20,.6) 40%,rgba(255,184,20,0) 100%),radial-gradient(ellipse 26% 30% at 4% 100%,rgba(255,196,30,.45),rgba(255,196,30,0) 100%),radial-gradient(ellipse 40% 46% at 66% 12%,rgba(122,18,42,.8),rgba(122,18,42,.35) 50%,rgba(122,18,42,0) 100%),radial-gradient(ellipse 34% 30% at 30% 100%,rgba(110,16,40,.5),rgba(110,16,40,0) 100%),linear-gradient(125deg,rgba(0,110,120,.9),rgba(0,140,150,.85) 45%,rgba(10,90,200,.8)),url(/ardiak-case-study/assets/img/hero_bg.jpg) center/cover no-repeat;
+    background-blend-mode: normal,normal,normal,normal,color,normal; }
+  .ardiak .lockup { width: 78%; display: flex; flex-direction: column; align-items: center; gap: 18px; transition: transform .8s var(--ease); }
+  .ardiak .lockup .wm { width: 100%; filter: drop-shadow(0 18px 24px rgba(10,20,40,.35)); }
+  .ardiak .lockup .bar { width: 84%; height: 2px; background: #fff; }
+  .ardiak .lockup .sub { width: 100%; }
+  .ardiak:hover .lockup { transform: translateY(-10px) scale(1.03); }
+  .ardiak .meta { color: #0a7f8c; }
+  .ardiak .title { font-family: 'IBM Plex Sans', sans-serif; font-weight: 500; font-size: 64px; letter-spacing: -0.03em; color: #16151b; }
+  .ardiak .desc { color: #5d5966; }
+  .ardiak .tags li { background: #d6ebe9; color: #0b5560; }
+  .ardiak .cta .arrow { background: #0a7f8c; color: #fff; }
+  .ardiak .num { color: #0a7f8c; }
+
   /* Coming soon */
   .soon { grid-template-columns: 1fr 1.6fr; background: var(--plum); color: var(--cream); border: 1.5px dashed rgba(255,209,148,.45); }
   .soon .stage { min-height: 260px; display: grid; place-items: center; background:
@@ -326,7 +343,7 @@
     .work-head { flex-direction: column; align-items: start; margin-bottom: 40px; }
     .info { padding: 30px 26px 32px; }
     .num { display: none; }
-    .bud .title, .piggli .title, .soon .title { font-size: 52px; }
+    .bud .title, .piggli .title, .ardiak .title, .soon .title { font-size: 52px; }
     .facts { grid-template-columns: 1fr; }
     .track span { font-size: 24px; }
     .sticker { left: -8px; }
@@ -441,18 +458,23 @@
         </div>
       </a>
 
-      <div class="project soon reveal" aria-label="Case study 03, coming soon">
+      <a class="project ardiak reveal tilt" href="/ardiak-case-study/" aria-label="Ardiak case study">
         <div class="stage" aria-hidden="true">
-          <span class="big">03</span>
-          <span class="pill">In progress</span>
+          <div class="lockup">
+            <img class="wm" src="/ardiak-case-study/assets/svg/wordmark.svg" alt="">
+            <span class="bar"></span>
+            <img class="sub" src="/ardiak-case-study/assets/svg/subtitle.svg" alt="">
+          </div>
         </div>
         <div class="info">
-          <div class="meta"><span>Case study 03</span><span>TBA</span></div>
-          <h3 class="title">Coming soon</h3>
-          <p class="desc">A new project is in the works. Check back soon to see what I’m exploring next.</p>
-          <ul class="tags"><li>Stay tuned</li></ul>
+          <span class="num" aria-hidden="true">03</span>
+          <div class="meta"><span>Case study 03</span><span>Typeface</span></div>
+          <h3 class="title">Ardiak</h3>
+          <p class="desc">A Basque-inspired display typeface. Swirls, lauburu terminals and slab serifs drawn from sheepherding, gravestone carving and Basque culture.</p>
+          <ul class="tags"><li>Type Design</li><li>Cultural Research</li><li>User Testing</li></ul>
+          <span class="cta"><span class="arrow">&rarr;</span>View case study</span>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 </section>

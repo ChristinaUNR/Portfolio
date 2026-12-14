@@ -1,0 +1,39 @@
+<svg width="451" height="247" viewBox="0 0 451 247" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Presentation">
+<g id="Row">
+<g id="6">
+<g id="Frame 21">
+<g id="Frame 22">
+<g id="Shape with text">
+<rect id="Shape" width="177" height="187" fill="white"/>
+</g>
+<g id="Asset 1 1" clip-path="url(#clip0_0_1)">
+<g id="Layer 4">
+<path id="Vector" d="M431.664 195.925C419.543 214.954 402.135 230.627 381.368 239.353C350.992 252.137 312.204 249.539 287.464 226.453C262.725 203.367 256.796 168.461 266.96 137.874C271.429 124.449 279.257 111.227 291.904 104.894C307.355 97.189 328.151 102.647 337.79 117.006C347.428 131.366 344.624 152.642 331.627 164.025C322.309 172.167 312.992 181.332 324.004 193.648C329.553 199.836 338.286 202.404 346.611 202.346C365.829 202.2 383.529 189.3 392.818 172.489C402.106 155.677 403.917 135.568 401.668 116.481C398.163 86.8572 382.916 63.8879 354.263 53.9064C327.742 44.6836 295.818 46.0554 270.319 57.934C249.231 67.7405 235.445 88.7251 225.748 109.068C218.884 123.456 213.51 138.516 206.85 152.992C202.089 163.412 196.248 182.091 183.776 185.739C176.211 168.432 177.409 146.863 177 128.272C176.562 107.959 182.608 87.7036 193.093 70.3964C205.565 49.762 224.112 33.1552 245.054 21.1598C277.738 2.3933 317.432 -5.28258 353.971 3.82341C389.575 12.6959 420.857 37.6498 437.389 70.3964C453.921 103.143 455.469 143.098 441.478 177.012C438.762 183.579 435.461 189.912 431.635 195.925H431.664Z" fill="#010101"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_0_1" x="-89" y="-485" width="1960" height="1120" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="10"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_1" result="effect2_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_1" result="shape"/>
+</filter>
+<clipPath id="clip0_0_1">
+<rect width="274" height="247" fill="white" transform="translate(177)"/>
+</clipPath>
+</defs>
+</svg>
