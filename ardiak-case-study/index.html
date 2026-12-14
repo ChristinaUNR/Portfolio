@@ -70,6 +70,11 @@
   .poster.large{aspect-ratio:18/24} .poster.tabloid{aspect-ratio:11/17} .poster.card{aspect-ratio:6/4}
   .poster .inner{position:absolute;inset:0 10%;display:flex;flex-direction:column;justify-content:center;gap:3cqw;padding-bottom:24%}
   .poster.card .inner{padding-bottom:0}
+  .poster.photo{background:#fff}
+  .poster.photo.full img{inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:none;-webkit-mask-image:none;mask-image:none}
+  .poster.photo img{position:absolute;left:6%;top:50%;width:88%;height:auto;transform:translateY(-50%);
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 1.5%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 1.5%,#000 98.8%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent,#000 1.5%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 1.5%,#000 98.8%,transparent);mask-composite:intersect}
   .poster .inner img{width:100%}
   .poster .bar{height:max(1px,.4cqw);background:#fff}
   .poster .foot{position:absolute;left:10%;right:10%;bottom:8%;font-family:"DM Mono",monospace;font-size:2.2cqw;letter-spacing:.06em;text-transform:uppercase;opacity:.85;line-height:1.6}
@@ -232,14 +237,12 @@
     </div>
     <div class="print">
       <figure class="piece">
-        <div class="poster large"><div class="inner"><img src="assets/svg/wordmark.svg" alt="Ardiak"><div class="bar"></div><img src="assets/svg/subtitle.svg" alt="A Basque inspired typeface"></div>
-          <div class="foot">GRC 410 · Project 2B<br>Camryn Piccininni · Paloma Moon · Tina Pavlik</div></div>
-        <figcaption class="cap"><span>Large poster</span><span class="mono">18 × 24 in</span></figcaption>
+        <div class="poster large photo"><img src="assets/img/poster_print.jpg" alt="Letterpress print of the letters A, R, D and I in overlapping red, orange, blue and teal ink" loading="lazy"></div>
+        <figcaption class="cap"><span>Large poster — letterpress print</span><span class="mono">18 × 24 in</span></figcaption>
       </figure>
       <figure class="piece">
-        <div class="poster tabloid"><div class="inner"><img src="assets/svg/wordmark.svg" alt="Ardiak"><div class="bar"></div><img src="assets/svg/subtitle.svg" alt="A Basque inspired typeface"></div>
-          <div class="foot">GRC 410 · Project 2B<br>Camryn Piccininni · Paloma Moon · Tina Pavlik</div></div>
-        <figcaption class="cap"><span>Poster</span><span class="mono">11 × 17 in</span></figcaption>
+        <div class="poster tabloid photo full"><img src="assets/img/poster_11x17_print.jpg" alt="11 by 17 inch screen print: ARDIAK set vertically in pale blue with two red leaping sheep, beside a column of swirl patterns" loading="lazy"></div>
+        <figcaption class="cap"><span>Poster — screen print</span><span class="mono">11 × 17 in</span></figcaption>
       </figure>
       <figure class="piece">
         <div class="poster card"><div class="inner"><img src="assets/svg/wordmark.svg" alt="Ardiak"><div class="bar"></div><img src="assets/svg/subtitle.svg" alt="A Basque inspired typeface"></div></div>
